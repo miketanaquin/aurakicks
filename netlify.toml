@@ -1,7 +1,12 @@
 [build]
-  command = "npm run build"
+  # The Next.js app lives at the repository root. Setting base explicitly
+  # overrides any stale "Base directory" value from the Netlify UI.
+  base = "/"
+  # Install dependencies when the build environment hasn't already done so.
+  command = "[ -x node_modules/.bin/next ] || npm ci --no-audit --no-fund; npm run build"
   publish = ".next"
 
-[build.environment]
-  NODE_VERSION = "24"
-  AURAKICKS_NETLIFY_BUILD = "true"
+# Run the Netlify Next.js runtime so pages, server rendering and API routes
+# are deployed as functions instead of publishing the raw .next folder.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

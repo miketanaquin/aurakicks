@@ -2,6 +2,7 @@
 
 ## Netlify deployment
 
+- December 9, 2026 Git deploy investigation: Netlify's offline config resolver validated the repository root, `npm run build`, `.next`, and Node 24. The hosted build stopped during configuration parsing. The project's Base directory and Package directory settings and the retry on `main` are pending authenticated dashboard access.
 - AuraKicks is configured for a Netlify CLI deploy on Node 24. The bundled storefront is available without Supabase. Hosted mock checkout uses Supabase for orders, receipts, stock, and rate limits. Local mock checkout uses SQLite.
 - Netlify CLI 27.23.1 and OpenNext 5.16.11 packaged the Next.js server and Edge session middleware in a clean source copy. The Netlify build produced the expected checkout setup message without opening SQLite. The Edge middleware preserves the existing Supabase cookie refresh and route matcher and avoids the [Node.js proxy packaging failure](https://github.com/opennextjs/opennextjs-netlify/issues/3575). Next.js 16 emits a deprecation warning for the Edge middleware file convention.
 - On Node 24.14.0, lint, type checking, all 15 Vitest tests, the Next.js production build, and all six Playwright tests against that build passed. The new regression tests verified the catalog and checkout response without Supabase and exercised hosted checkout configuration and IP header handling.
@@ -20,6 +21,7 @@
 
 ## Local verification
 
+- December 9, 2026 clean rebuild on Node 24.14.0 passed lint, type checking, all 15 Vitest tests, the production build, and all six Playwright tests in Edge against the production server. The checks used the demo catalog and local mock checkout with a disposable SQLite database. Replaced the previous build and test output and removed the disposable database. Next.js reported the existing middleware deprecation warning.
 - December 9, 2026 recheck on Node 24.14.0 passed lint, type checking, all 15 Vitest tests, the production build, and all six Playwright tests in Edge. The production checks used the bundled catalog and local mock checkout with disposable SQLite, without hosted configuration. Next.js reported the existing middleware deprecation warning.
 - On December 9, 2026, removed 3.02 GiB of preexisting generated files from the workspace and AuraKicks verification artifacts and npm cache in Windows Temp. Available space on `C:` increased by 2.99 GiB between measurements. The workspace dependencies, environment files, and local checkout database were retained.
 - After cleanup, lint, type checking, all 13 Vitest tests, and the production build passed on Node 24.14.0. All 6 Playwright tests passed in Edge against the production build with the demo catalog, mock checkout, and a disposable SQLite database. The generated output was removed again after verification. No configuration changes were required. Use `npm.cmd run dev` for local development or `npm.cmd run build` before `npm.cmd start`.
